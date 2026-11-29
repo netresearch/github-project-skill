@@ -13,7 +13,7 @@ This document states what a user can expect from this repository in terms of sec
 | Templates | `skills/github-project/assets/*.template` | Copied by the user or the agent into the user's repository; they run there as that repository's workflows and configuration. |
 | Scripts | `skills/github-project/scripts/init-branch-protection.sh`, `skills/github-project/scripts/verify-github-project.sh` | On the user's machine, with the user's `gh` authentication. |
 | Checkpoints | `skills/github-project/checkpoints.yaml` | Only when an assessment tool runs its `command` and `script` patterns in a user's project. |
-| Repository checks | `Build/Scripts/check-plugin-version.sh`, `Build/hooks/pre-push`, `scripts/verify-harness.sh`, `tests/*.sh` | In this repository's CI and on contributors' machines. |
+| Repository checks | `Build/Scripts/check-plugin-version.sh`, `Build/hooks/pre-push`, `tests/*.sh` | In this repository's CI and on contributors' machines. |
 
 The repository ships no server component and no container image. It stores nothing and handles no user accounts or credentials of its own; the scripts use whatever token `gh` is authenticated with.
 
@@ -53,7 +53,7 @@ The repository ships no server component and no container image. It stores nothi
 | A secret is committed | Betterleaks scans every push to `main` and every pull request to `main` | `.github/workflows/security.yml` |
 | A vulnerable or malicious dependency is added | Dependency review checks the dependencies a pull request adds or changes against known vulnerabilities; Composer Audit checks the Composer dependencies against known advisories; Renovate proposes updates, including pre-commit hook revisions | `.github/workflows/security.yml`, `renovate.json` |
 | Insecure code or workflow patterns | Opengrep scans the code for insecure patterns; zizmor analyses the workflows; ShellCheck runs on every `*.sh` file in Skill Validation | `.github/workflows/security.yml`, `.github/workflows/lint.yml` |
-| A failing step continues with partial state | `init-branch-protection.sh`, `check-plugin-version.sh` and `verify-harness.sh` run with `set -euo pipefail`; `verify-github-project.sh` runs with `set -e` and counts results without commands that can fail | the scripts named |
+| A failing step continues with partial state | `init-branch-protection.sh` and `check-plugin-version.sh` run with `set -euo pipefail`; `verify-github-project.sh` runs with `set -e` and counts results without commands that can fail | the scripts named |
 
 Which of these checks must pass before a pull request can merge is set in the branch protection of `main`, not in this repository.
 
