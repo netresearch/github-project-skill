@@ -41,4 +41,5 @@ When making changes to release or distribution logic, all five channels must be 
 - **Platform-only scope**: This skill handles GitHub platform features. CI/CD content, language tooling, and security scanning are delegated to dedicated skills.
 - **Three auto-merge patterns**: Merge queue (GraphQL), branch protection (`--auto`), and direct merge each have separate templates because they require fundamentally different GitHub API interactions.
 - **GraphQL for thread resolution**: GitHub REST API and `gh` CLI lack PR review thread resolution support, so the skill teaches GraphQL mutations.
+- [ADR-001: Paginated GraphQL and jq for review-thread evidence](adr/ADR-001-review-thread-output.md) records the comparison with a dedicated reader.
 - **Split licensing**: Code (MIT) and content (CC-BY-SA-4.0) are licensed separately to allow flexible reuse.
