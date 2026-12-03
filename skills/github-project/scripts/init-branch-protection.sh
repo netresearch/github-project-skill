@@ -115,7 +115,7 @@
 #   6  - --merge-queue: a required context never reports on merge_group
 #
 # SPDX-License-Identifier: MIT
-# Copyright (c) Netresearch DTT GmbH
+# Copyright (c) Lufox Digital GmbH
 
 set -euo pipefail
 

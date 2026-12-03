@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: MIT
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 #
 # tests/checkpoint-gh-37.sh — behavioural tests for checkpoint GH-37 in
 # skills/github-project/checkpoints.yaml (the Renovate config extends the
