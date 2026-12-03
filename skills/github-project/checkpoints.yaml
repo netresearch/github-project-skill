@@ -127,7 +127,7 @@ mechanical:
   # `enabledManagers` is read, outside quoted strings. In a Dependabot file,
   # commented-out lines are ignored, flow-style entries are read, and the
   # ecosystem may be unquoted, single- or double-quoted. Before this, a
-  # repository on `local>netresearch/renovate-config` without a
+  # repository on `local>lufox-digital/renovate-config` without a
   # dependabot.yml failed both checks.
   - id: GH-13
     type: script
@@ -272,7 +272,7 @@ mechanical:
   - id: GH-19
     type: regex
     target: ".github/workflows/*.{yml,yaml}"
-    pattern: 'uses:[[:space:]]*github/codeql-action|uses:[[:space:]]*netresearch/[.]github/[.]github/workflows/codeql[.]yml'
+    pattern: 'uses:[[:space:]]*github/codeql-action|uses:[[:space:]]*(netresearch|lufox-digital)/[.]github/[.]github/workflows/codeql[.]yml'
     follow_uses: true
     severity: warning
     desc: >-
@@ -285,7 +285,7 @@ mechanical:
   - id: GH-20
     type: regex
     target: ".github/workflows/*.{yml,yaml}"
-    pattern: 'uses:[[:space:]]*ossf/scorecard-action|uses:[[:space:]]*netresearch/[.]github/[.]github/workflows/scorecard[.]yml'
+    pattern: 'uses:[[:space:]]*ossf/scorecard-action|uses:[[:space:]]*(netresearch|lufox-digital)/[.]github/[.]github/workflows/scorecard[.]yml'
     follow_uses: true
     severity: info
     desc: >-

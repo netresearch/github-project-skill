@@ -851,7 +851,7 @@ The org reusable `netresearch/.github/.github/workflows/auto-merge-deps.yml` che
 ```yaml
 jobs:
   gitleaks:
-    uses: netresearch/.github/.github/workflows/betterleaks.yml@main
+    uses: lufox-digital/.github/.github/workflows/betterleaks.yml@main
 ```
 
 Do not skip the scan for bot PRs: a dependency update can carry a secret like any other change. For known false positives, add a `.gitleaks.toml` allowlist — the repo's own file is honoured, so tune it there rather than disabling the job.
