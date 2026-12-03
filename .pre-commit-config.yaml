@@ -71,3 +71,9 @@ repos:
         language: system
         pass_filenames: false
         files: '^(skills/github-project/scripts/collect-runner-capacity\.py|tests/collect-runner-capacity\.(py|sh))$'
+      - id: ty
+        name: ty type check (same command as the shared validate workflow)
+        entry: uvx ty check
+        language: system
+        pass_filenames: false
+        types: [python]
