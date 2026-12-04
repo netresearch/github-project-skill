@@ -83,7 +83,7 @@ def repository_identity(records):
 
 
 def unique_repositories(repositories):
-    identities = {}
+    identities: dict[str, str] = {}
     for repository in repositories:
         identities.setdefault(repository.casefold(), repository)
     return sorted(identities.values(), key=str.casefold)
