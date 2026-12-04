@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # init-branch-protection.sh
-# Apply Netresearch standard branch protection to a GitHub repository.
+# Apply Lufox standard branch protection to a GitHub repository.
 #
 # REQUIRED step after `gh repo create` + initial push, BEFORE opening the
 # first PR. (The default branch ref must exist — push your initial commit
@@ -46,7 +46,7 @@
 #       the merge. Drift is checked against the same 0.
 #
 #   bash init-branch-protection.sh <owner>/<repo> --merge-queue
-#       Adds the Netresearch merge queue to the default branch. Run it after
+#       Adds the Lufox merge queue to the default branch. Run it after
 #       the baseline and after --from-current-checks. Reads everything first:
 #       the repository, the rules in effect on the default branch
 #       (GET /rules/branches/{branch}, which includes org rulesets) and the

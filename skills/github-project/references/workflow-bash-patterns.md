@@ -24,7 +24,7 @@ Recurring shell-scripting gotchas that turn workflow `run:` steps into silent da
 
 ## Generic shell pitfalls
 
-`set -e` with `$(…)`, SIGPIPE under `pipefail` with an early reader, and `2>&1` inside a capture are not specific to Actions `run:` steps. The cli-tools skill's [shell pitfalls reference](https://github.com/netresearch/coding_agent_cli_toolset/blob/main/skills/cli-tools/references/shell-pitfalls.md) covers them, measured and under test, together with the other shell constructs that report success or emptiness that is not real. Two details matter most in a workflow step:
+`set -e` with `$(…)`, SIGPIPE under `pipefail` with an early reader, and `2>&1` inside a capture are not specific to Actions `run:` steps. The cli-tools skill's [shell pitfalls reference](https://github.com/lufox-digital/coding_agent_cli_toolset/blob/main/skills/cli-tools/references/shell-pitfalls.md) covers them, measured and under test, together with the other shell constructs that report success or emptiness that is not real. Two details matter most in a workflow step:
 
 - An `::error::` line placed after a failing `VAR=$(cmd)` is never reached under `set -e`, so the log shows only the bare exit code. Put the assignment in the condition: `if ! VAR=$(cmd); then echo "::error::…"; exit 1; fi`, and check for empty output separately.
 - For "does any file match", `find … -exec grep -q PATTERN {} \; -print -quit` stops after the first hit without a pipe, so there is no reader for SIGPIPE to race.

@@ -70,7 +70,7 @@ mechanical:
 
   # Issue templates: prefer the modern `.yml` form templates (structured
   # fields, validation, required inputs) over legacy `.md` files. Accept
-  # either, but `.yml` is the recommended Netresearch standard.
+  # either, but `.yml` is the recommended Lufox standard.
   - id: GH-08
     type: file_exists
     target: "{.github/ISSUE_TEMPLATE/bug_report.yml,.github/ISSUE_TEMPLATE/bug_report.md}"
@@ -592,7 +592,7 @@ llm_reviews:
       Audit branch protection enforcement on the default branch:
       1. Run: gh api repos/OWNER/REPO/branches/BRANCH/protection --jq '.enforce_admins.enabled'
          Recommended (informational only — see GH-30). When false, repository
-         admins can bypass branch protection rules. Netresearch's org default
+         admins can bypass branch protection rules. Lufox's org default
          leaves this off so admins retain bypass for emergency response;
          tighten to true only if your org requires admin-bind policy. Do NOT
          report this as an error on its own — flag it as info/advisory.

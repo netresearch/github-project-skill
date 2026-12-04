@@ -8,7 +8,7 @@ compatibility: "Requires gh CLI, git."
 metadata:
   author: Lufox Digital GmbH
   version: "2.22.5"
-  repository: https://github.com/netresearch/github-project-skill
+  repository: https://github.com/lufox-digital/github-project-skill
 allowed-tools: Bash(gh:*) Bash(git:*) Bash(grep:*) Read Write
 ---
 
@@ -140,4 +140,4 @@ State what a change does, not how good it is.
 
 ---
 
-> Contributing: https://github.com/netresearch/github-project-skill
+> Contributing: https://github.com/lufox-digital/github-project-skill

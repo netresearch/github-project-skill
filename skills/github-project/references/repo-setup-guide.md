@@ -67,7 +67,7 @@ Configure via GitHub UI or `gh` CLI:
 gh repo edit --enable-projects
 
 # Set description (template)
-gh repo edit --description "TYPO3 extension for <purpose> - by Netresearch"
+gh repo edit --description "TYPO3 extension for <purpose> - by Lufox"
 
 # Add topics
 gh api repos/OWNER/REPO/topics -X PUT -f names='["typo3","typo3-extension","php","<domain-topics>"]'
@@ -77,7 +77,7 @@ gh api repos/OWNER/REPO/topics -X PUT -f names='["typo3","typo3-extension","php"
 |---------|-------|-----|
 | `has_projects` | true | Project board for issue tracking |
 | `has_wiki` | false | Use Documentation/ folder instead |
-| Description | `<What it does> - by Netresearch` | Consistent attribution |
+| Description | `<What it does> - by Lufox` | Consistent attribution |
 
 ### Required Topics
 
@@ -144,7 +144,7 @@ gh repo edit netresearch/t3x-EXTNAME --enable-projects
 
 # Update description
 gh repo edit netresearch/t3x-EXTNAME \
-  --description "TYPO3 extension for PURPOSE - by Netresearch"
+  --description "TYPO3 extension for PURPOSE - by Lufox"
 ```
 
 ### Verification

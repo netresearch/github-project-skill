@@ -20,8 +20,8 @@
         "ai-agent-skill": "skills/github-project/SKILL.md"
     },
     "support": {
-        "issues": "https://github.com/netresearch/github-project-skill/issues",
-        "source": "https://github.com/netresearch/github-project-skill",
-        "docs": "https://github.com/netresearch/github-project-skill"
+        "issues": "https://github.com/lufox-digital/github-project-skill/issues",
+        "source": "https://github.com/lufox-digital/github-project-skill",
+        "docs": "https://github.com/lufox-digital/github-project-skill"
     }
 }
