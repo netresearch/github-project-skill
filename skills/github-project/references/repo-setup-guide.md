@@ -136,7 +136,7 @@ Badges should appear in this order:
 
 ```bash
 # Set topics for TYPO3 extension
-gh api repos/netresearch/t3x-EXTNAME/topics -X PUT \
+gh api repos/lufox-digital/t3x-EXTNAME/topics -X PUT \
   -f names='["typo3","typo3-extension","php","DOMAIN1","DOMAIN2"]'
 
 # Enable projects

@@ -70,9 +70,9 @@ echo "GH-37: Renovate config extends the organisation preset"
 
 # --- passing ---------------------------------------------------------------
 check "github> preset in renovate.json" 0 \
-    renovate.json '{"extends": ["github>netresearch/renovate-config"]}'
+    renovate.json '{"extends": ["github>lufox-digital/renovate-config"]}'
 check "local> preset with :preset, JSON5 single quotes" 0 \
-    .github/renovate.json5 "{ extends: ['config:recommended', 'local>netresearch/renovate-config:pinning'] }"
+    .github/renovate.json5 "{ extends: ['config:recommended', 'local>lufox-digital/renovate-config:pinning'] }"
 check "preset with #ref after a comment, multi-line JSONC" 0 \
     renovate.jsonc '{
   // org defaults
@@ -88,20 +88,20 @@ check "only config:recommended" 1 \
     renovate.json '{"extends": ["config:recommended"]}'
 check "preset only inside a // comment" 1 \
     renovate.jsonc '{
-  // "extends": ["github>netresearch/renovate-config"]
+  // "extends": ["github>lufox-digital/renovate-config"]
   "extends": ["config:recommended"]
 }'
 check "preset only as a description value" 1 \
-    renovate.json '{"description": "github>netresearch/renovate-config", "extends": ["config:recommended"]}'
+    renovate.json '{"description": "github>lufox-digital/renovate-config", "extends": ["config:recommended"]}'
 check "preset named in ignorePresets, not in extends" 1 \
-    renovate.json '{"extends": ["config:recommended"], "ignorePresets": ["github>netresearch/renovate-config"]}'
+    renovate.json '{"extends": ["config:recommended"], "ignorePresets": ["github>lufox-digital/renovate-config"]}'
 check "no extends key" 1 \
     renovate.json '{"packageRules": []}'
 check "look-alike repository names" 1 \
-    renovate.json '{"extends": ["github>netresearch/renovate-config-old", "github>netresearch/my-renovate-config"]}'
+    renovate.json '{"extends": ["github>lufox-digital/renovate-config-old", "github>lufox-digital/my-renovate-config"]}'
 check "first config file decides (root renovate.json before .github/)" 1 \
     renovate.json '{"extends": ["config:recommended"]}' \
-    .github/renovate.json '{"extends": ["github>netresearch/renovate-config"]}'
+    .github/renovate.json '{"extends": ["github>lufox-digital/renovate-config"]}'
 
 echo "---- $count cases, failures: $fail"
 exit "$fail"

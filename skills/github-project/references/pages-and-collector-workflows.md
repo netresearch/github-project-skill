@@ -89,7 +89,7 @@ permissions: {}
 
 jobs:
   build:
-    uses: netresearch/.github/.github/workflows/pages-build.yml@main
+    uses: lufox-digital/.github/.github/workflows/pages-build.yml@main
     permissions:
       contents: read
     with:
@@ -105,7 +105,7 @@ jobs:
     concurrency:
       group: pages
       cancel-in-progress: false
-    uses: netresearch/.github/.github/workflows/pages-deploy.yml@main
+    uses: lufox-digital/.github/.github/workflows/pages-deploy.yml@main
     permissions:
       pages: write
       id-token: write
