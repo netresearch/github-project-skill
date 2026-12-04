@@ -33,7 +33,7 @@ a base that no longer exists.
 
 ### Step 2: Prevent master from being re-created
 
-Block the name with a **ruleset**, the same shape the Netresearch fleet uses
+Block the name with a **ruleset**, the same shape the Lufox fleet uses
 (e.g. `netresearch/go-cron`, ruleset "Block master branch recreation"):
 
 ```bash

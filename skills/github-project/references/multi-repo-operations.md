@@ -207,7 +207,7 @@ Before touching any repo, validate:
 - CI on default branch is green
 - No pending version-bump PR already open
 
-For Netresearch skill repos, use the shipped `scripts/check-version-parity.sh` from `skill-repo-skill`:
+For Lufox skill repos, use the shipped `scripts/check-version-parity.sh` from `skill-repo-skill`:
 
 ```bash
 # From the target repo root
@@ -215,7 +215,7 @@ skills/skill-repo/scripts/check-version-parity.sh            # parity only
 skills/skill-repo/scripts/check-version-parity.sh v1.2.4     # also require tag parity
 ```
 
-That script handles the Netresearch conventions (`plugin.json` has the authoritative version, `composer.json` must not have one, `SKILL.md` `metadata.version` in frontmatter matches `plugin.json`, and `package.json.version` is either `0.0.0-source` for git-installed skill packages or matches `plugin.json` for npm-published coordinator-style packages). Don't copy the snippet below inline — it was a sketch for illustration; the real script handles empty-arg mode, missing files, glob-empty iteration, and the quoted-or-unquoted frontmatter form. Call the shipped script.
+That script handles the Lufox conventions (`plugin.json` has the authoritative version, `composer.json` must not have one, `SKILL.md` `metadata.version` in frontmatter matches `plugin.json`, and `package.json.version` is either `0.0.0-source` for git-installed skill packages or matches `plugin.json` for npm-published coordinator-style packages). Don't copy the snippet below inline — it was a sketch for illustration; the real script handles empty-arg mode, missing files, glob-empty iteration, and the quoted-or-unquoted frontmatter form. Call the shipped script.
 
 ```bash
 # Illustrative only — for non-skill repos, adapt the shape but handle empties

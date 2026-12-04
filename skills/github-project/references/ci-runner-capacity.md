@@ -198,4 +198,4 @@ cancel their predecessor. `queue: max` is no alternative here: the
 `queue: max` together with `cancel-in-progress: true`. Where a workflow never
 cancels in progress, `queue: max` in the shared group keeps the scheduled run
 waiting instead. Applied in netresearch/t3x-nr-llm#1155
-(<https://github.com/netresearch/t3x-nr-llm/pull/1155>).
+(<https://github.com/lufox-digital/t3x-nr-llm/pull/1155>).

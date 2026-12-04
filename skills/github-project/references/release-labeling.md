@@ -59,7 +59,7 @@ Copy `assets/release-labeler.yml.template` to `.github/workflows/release-labeler
 
 ```bash
 curl -o .github/workflows/release-labeler.yml \
-  https://raw.githubusercontent.com/netresearch/github-project-skill/main/skills/github-project/assets/release-labeler.yml.template
+  https://raw.githubusercontent.com/lufox-digital/github-project-skill/main/skills/github-project/assets/release-labeler.yml.template
 ```
 
 ### 2. Enable Discussions (for announcements)
@@ -205,5 +205,5 @@ For the first release (no previous release to compare), the workflow labels rece
 
 ### Real-world usage
 
-- [netresearch/ofelia](https://github.com/netresearch/ofelia/issues?q=label%3Areleased%3Av0.18.0)
-- [netresearch/t3x-rte_ckeditor_image](https://github.com/netresearch/t3x-rte_ckeditor_image/issues?q=label%3Areleased%3Av13.2.0)
+- [lufox-digital/ofelia](https://github.com/lufox-digital/ofelia/issues?q=label%3Areleased%3Av0.18.0)
+- [lufox-digital/t3x-rte_ckeditor_image](https://github.com/lufox-digital/t3x-rte_ckeditor_image/issues?q=label%3Areleased%3Av13.2.0)
