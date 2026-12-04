@@ -150,7 +150,7 @@ git clone https://github.com/lufox-digital/github-project-skill.git
 composer require netresearch/github-project-skill
 ```
 
-Requires [netresearch/composer-agent-skill-plugin](https://github.com/lufox-digital/composer-agent-skill-plugin).
+Requires [lufox-digital/composer-agent-skill-plugin](https://github.com/lufox-digital/composer-agent-skill-plugin).
 
 ### npm (Node Projects)
 
