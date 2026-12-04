@@ -267,31 +267,31 @@ mechanical:
 
   # === SECURITY CONFIG ===
   # CodeQL / Scorecard can be a dedicated workflow file OR a job in another
-  # workflow that delegates to the netresearch reusable workflow. Same
+  # workflow that delegates to the lufox-digital reusable workflow. Same
   # pattern as ER-19/20 in enterprise-readiness-skill PR #55.
   - id: GH-19
     type: regex
     target: ".github/workflows/*.{yml,yaml}"
-    pattern: 'uses:[[:space:]]*github/codeql-action|uses:[[:space:]]*(netresearch|lufox-digital)/[.]github/[.]github/workflows/codeql[.]yml'
+    pattern: 'uses:[[:space:]]*github/codeql-action|uses:[[:space:]]*lufox-digital/[.]github/[.]github/workflows/codeql[.]yml'
     follow_uses: true
     severity: warning
     desc: >-
       CodeQL must be wired up. Satisfied by either a local workflow that uses
       github/codeql-action directly, or a job that delegates to a reusable
-      workflow (e.g. netresearch/.github/.github/workflows/codeql.yml) whose
+      workflow (e.g. lufox-digital/.github/.github/workflows/codeql.yml) whose
       upstream body uses github/codeql-action. follow_uses: true expands the
       search to fetch the reusable workflow contents one hop via gh api.
 
   - id: GH-20
     type: regex
     target: ".github/workflows/*.{yml,yaml}"
-    pattern: 'uses:[[:space:]]*ossf/scorecard-action|uses:[[:space:]]*(netresearch|lufox-digital)/[.]github/[.]github/workflows/scorecard[.]yml'
+    pattern: 'uses:[[:space:]]*ossf/scorecard-action|uses:[[:space:]]*lufox-digital/[.]github/[.]github/workflows/scorecard[.]yml'
     follow_uses: true
     severity: info
     desc: >-
       OpenSSF Scorecard must be wired up. Satisfied by a local workflow using
       ossf/scorecard-action directly, or a job that delegates to a reusable
-      workflow (e.g. netresearch/.github/.github/workflows/scorecard.yml) whose
+      workflow (e.g. lufox-digital/.github/.github/workflows/scorecard.yml) whose
       upstream body uses ossf/scorecard-action. follow_uses: true expands the
       search to fetch the reusable workflow contents one hop via gh api.
 
@@ -316,8 +316,8 @@ mechanical:
     desc: "Auto-merge workflow should exist for Dependabot/Renovate PRs"
 
   # Auto-merge workflows can either:
-  #   (a) delegate to the netresearch org reusable workflow
-  #       (netresearch/.github/.github/workflows/auto-merge-deps.yml), which
+  #   (a) delegate to the lufox-digital org reusable workflow
+  #       (lufox-digital/.github/.github/workflows/auto-merge-deps.yml), which
   #       encapsulates the trigger, bot-gating, --auto merging, and dynamic
   #       merge-strategy detection; or
   #   (b) inline the full implementation with pull_request_target: + the
@@ -328,34 +328,34 @@ mechanical:
   # uses: 'foo', uses: "foo"). Glob target accepts either auto-merge-deps.yml
   # or auto-merge.yml (GH-23 already treats both as valid filenames).
 
-  # The netresearch reusable-workflow path is unique enough to match without
+  # The lufox-digital reusable-workflow path is unique enough to match without
   # caring about uses:-line quoting (uses: foo, uses: 'foo', uses: "foo" all
-  # contain the netresearch/... substring identically).
+  # contain the lufox-digital/... substring identically).
   - id: GH-24
     type: regex
     target: ".github/workflows/auto-merge*.{yml,yaml}"
-    pattern: 'netresearch/\.github/\.github/workflows/auto-merge-deps\.yml|on:[[:space:]]*\n[[:space:]]*pull_request_target:'
+    pattern: 'lufox-digital/\.github/\.github/workflows/auto-merge-deps\.yml|on:[[:space:]]*\n[[:space:]]*pull_request_target:'
     severity: error
-    desc: "Auto-merge workflow must delegate to netresearch reusable workflow OR use pull_request_target trigger for bot PR write permissions"
+    desc: "Auto-merge workflow must delegate to lufox-digital reusable workflow OR use pull_request_target trigger for bot PR write permissions"
 
   - id: GH-25
     type: regex
     target: ".github/workflows/auto-merge*.{yml,yaml}"
-    pattern: 'netresearch/\.github/\.github/workflows/auto-merge-deps\.yml|github\.event\.pull_request\.user\.login'
+    pattern: 'lufox-digital/\.github/\.github/workflows/auto-merge-deps\.yml|github\.event\.pull_request\.user\.login'
     severity: warning
     desc: "Auto-merge should delegate to reusable workflow OR check github.event.pull_request.user.login (together with github.actor, see GH-28)"
 
   - id: GH-26
     type: regex
     target: ".github/workflows/auto-merge*.{yml,yaml}"
-    pattern: 'netresearch/\.github/\.github/workflows/auto-merge-deps\.yml|--auto'
+    pattern: 'lufox-digital/\.github/\.github/workflows/auto-merge-deps\.yml|--auto'
     severity: warning
     desc: "Auto-merge should delegate to reusable workflow OR use gh pr merge --auto to respect branch protection and merge queues"
 
   - id: GH-27
     type: regex
     target: ".github/workflows/auto-merge*.{yml,yaml}"
-    pattern: 'netresearch/\.github/\.github/workflows/auto-merge-deps\.yml|gh api.*repos/\$'
+    pattern: 'lufox-digital/\.github/\.github/workflows/auto-merge-deps\.yml|gh api.*repos/\$'
     severity: info
     desc: "Auto-merge should delegate to reusable workflow OR dynamically detect merge strategy from repo settings"
 
